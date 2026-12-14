@@ -57,18 +57,17 @@ html {
 }
 
 .avatar {
-    width: 60px;
-    height: 60px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     background-color: #ddd;
+    overflow: hidden;
+    flex-shrink: 0;
 }
 .Foto-perfil {
-    width: 80px;          
-    height: 80px;        
-    border-radius: 50%;    
-    object-fit: cover;    
-    object-position: center;
-    
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .perfil h1 {
@@ -406,15 +405,12 @@ button {
     overflow: hidden;
     opacity: 0;
     transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.3s ease;
-    margin-top: 0;
 }
 
 .painel-reserva-oculto.ativo {
-    max-height: 500px;
+    max-height: 600px;
     opacity: 1;
     margin-top: 15px;
-    padding-top: 15px;
-    border-top: 1px dashed #e0e0e0;
 }
 
 .campo-grupo {
@@ -437,6 +433,10 @@ button {
     border-radius: 6px;
     font-size: 0.9rem;
     font-family: inherit;
+}
+
+.oculto {
+    display: none !important;
 }
 
 .opcao-assinante {
@@ -502,6 +502,151 @@ button.solid {
   background-color: #f9f9fb;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
+}
+/* ===================================
+   Calendário Visual de Disponibilidade
+   =================================== */
+.calendario-wrapper {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.calendario-legenda {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #475569;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.calendario-legenda span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.calendario-legenda .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.disponivel { background-color: #dcfce7; border: 1px solid #16a34a; }
+.dot.ocupado { background-color: #fee2e2; border: 1px solid #dc2626; }
+.dot.selecionado { background-color: #6a1b9a; }
+
+.calendario-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.calendario-cabecalho strong {
+  font-size: 14px;
+  color: #1e293b;
+  text-transform: capitalize;
+}
+
+.calendario-cabecalho button {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendario-cabecalho button:hover {
+  background: #e2e8f0;
+}
+
+.calendario-dias-semana,
+.calendario-grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.calendario-dias-semana span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  padding-bottom: 4px;
+}
+
+.dia-celula {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+/* Dia disponível */
+.dia-celula.disponivel {
+  background-color: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.dia-celula.disponivel:hover {
+  background-color: #dcfce7;
+  transform: scale(1.05);
+}
+
+/* Dia sem vaga (ocupado) ou passado */
+.dia-celula.ocupado {
+  background-color: #fef2f2;
+  color: #ef4444;
+  text-decoration: line-through;
+  border: 1px solid #fecaca;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.dia-celula.passado {
+  background-color: #f8fafc;
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* Seleção de Check-in, Check-out e intervalo */
+.dia-celula.selecionado-ponta {
+  background-color: #6a1b9a !important;
+  color: #ffffff !important;
+  border-color: #6a1b9a !important;
+}
+
+.dia-celula.selecionado-meio {
+  background-color: #f3e5f5 !important;
+  color: #6a1b9a !important;
+  border-color: #d8b4fe !important;
+}
+
+.datas-info {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #475569;
+  text-align: center;
+  font-weight: 500;
 }
 
 #painel-reserva .campo-grupo {
