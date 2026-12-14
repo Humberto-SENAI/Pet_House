@@ -55,7 +55,222 @@ html {
     align-items: center;
     gap: 1rem;
 }
+/* ===================================
+   Modal e Gráficos de Comparativo de Preços
+   =================================== */
+#modal-precos.modal-precos-oculto {
+    display: none !important;
+}
 
+#modal-precos {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.75);
+    z-index: 999999990;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-precos-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    border-radius: 16px;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    animation: surgirModal 0.25s ease;
+}
+
+@keyframes surgirModal {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-precos-topo {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.modal-precos-topo h3 {
+    font-size: 1.25rem;
+    color: #1e293b;
+    margin: 0 0 4px 0;
+}
+
+.modal-precos-topo p {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0;
+}
+
+#btn-fechar-precos {
+    width: auto;
+    margin: 0;
+    padding: 6px 12px;
+    background-color: #f1f5f9;
+    color: #334155;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#btn-fechar-precos:hover {
+    background-color: #e2e8f0;
+}
+
+.modal-precos-corpo {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.grafico-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.grafico-card h4 {
+    font-size: 0.98rem;
+    color: #1e293b;
+    margin: 0 0 16px 0;
+}
+
+/* Gráfico 1: Barras */
+.grafico-barras {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.barra-item.destaque-paloma {
+    background-color: #f3e5f5;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #d8b4fe;
+}
+
+.barra-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+.barra-info small {
+    color: #6a1b9a;
+    font-weight: 600;
+}
+
+.barra-trilha {
+    width: 100%;
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barra-preenchimento {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+
+.cor-neutra { background-color: #94a3b8; }
+.cor-campinas { background-color: #3b82f6; }
+.cor-paloma { background-color: #6a1b9a; }
+.cor-alta { background-color: #f59e0b; }
+
+/* Gráfico 2: Régua de Faixas */
+.regua-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 6px;
+}
+
+.faixa-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 32px; /* Aumenta o espaço entre o título e a barra para caber a tag roxa */
+}
+
+.faixa-titulo {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.regua-trilha {
+    position: relative;
+    height: 16px;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+}
+
+.regua-intervalo {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-radius: 999px;
+}
+
+.intervalo-geral { background-color: #cbd5e1; }
+.intervalo-campinas { background-color: #93c5fd; }
+
+.marcador-paloma {
+    position: absolute;
+    top: -4px;
+    width: 4px;
+    height: 24px;
+    background-color: #6a1b9a;
+    border-radius: 2px;
+}
+
+.marcador-paloma span {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #6a1b9a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(106, 27, 154, 0.25);
+}
+
+/* Pequena setinha apontando para a linha roxa */
+.marcador-paloma span::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 4px;
+    border-style: solid;
+    border-color: #6a1b9a transparent transparent transparent;
+}
+
+.regua-escala {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #64748b;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 8px;
+}
 .avatar {
     width: 80px;
     height: 80px;
