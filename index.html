@@ -17,7 +17,7 @@
         <img src="Paloma.jpg" alt="Hospedagem" class="logo" width="250">
         <nav class="Menu">
             <a href="#sobre">Sobre</a>
-            <a href="#card-hospedagem">Preços</a>
+            <a href="#card-hospedagem" id="btn-menu-precos">Preços</a>
             <a href="#contato" id="btn-fale-paloma" class="botao-destaque">Fale com a Paloma</a>
         </nav>
         <div class="Header">
@@ -226,9 +226,112 @@
 
                 <button type="button" id="btn-iniciar-conversa" class="solid">Iniciar conversa</button>
             </div>
-            </div>
         </aside>
     </main>
+
+    <!-- Modal Comparativo de Preços -->
+    <div id="modal-precos" class="modal-precos-oculto" aria-hidden="true">
+        <div class="modal-precos-container">
+            <div class="modal-precos-topo">
+                <div>
+                    <h3>Comparativo de Preços por Diária</h3>
+                    <p>Veja como o valor da Paloma se compara ao mercado de pet sitters</p>
+                </div>
+                <button type="button" id="btn-fechar-precos" aria-label="Fechar comparativo">✕</button>
+            </div>
+
+            <div class="modal-precos-corpo">
+                <!-- Gráfico 1: Barras Comparativas -->
+                <div class="grafico-card">
+                    <h4>1. Comparação Direta de Diária (R$)</h4>
+                    <div class="grafico-barras">
+                        <div class="barra-item">
+                            <div class="barra-info">
+                                <span>Mínimo Geral (Pet Sitters)</span>
+                                <strong>R$ 55,00</strong>
+                            </div>
+                            <div class="barra-trilha">
+                                <div class="barra-preenchimento cor-neutra" style="width: 27.5%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="barra-item destaque-paloma">
+                            <div class="barra-info">
+                                <span>🐾 Hospedagem Paloma (Campinas)</span>
+                                <strong>R$ 85,00 <small>(R$ 68 p/ assinantes)</small></strong>
+                            </div>
+                            <div class="barra-trilha">
+                                <div class="barra-preenchimento cor-paloma" style="width: 42.5%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="barra-item">
+                            <div class="barra-info">
+                                <span>Média Campinas - SP</span>
+                                <strong>R$ 100,00</strong>
+                            </div>
+                            <div class="barra-trilha">
+                                <div class="barra-preenchimento cor-campinas" style="width: 50%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="barra-item">
+                            <div class="barra-info">
+                                <span>Teto Médio Padrão</span>
+                                <strong>R$ 135,00</strong>
+                            </div>
+                            <div class="barra-trilha">
+                                <div class="barra-preenchimento cor-neutra" style="width: 67.5%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="barra-item">
+                            <div class="barra-info">
+                                <span>Alta Temporada / Casos Específicos</span>
+                                <strong>R$ 200,00</strong>
+                            </div>
+                            <div class="barra-trilha">
+                                <div class="barra-preenchimento cor-alta" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico 2: Régua de Faixas de Mercado -->
+                <div class="grafico-card">
+                    <h4>2. Posicionamento nas Faixas de Mercado (R$ 55 – R$ 200)</h4>
+                    <div class="regua-container">
+                        <div class="faixa-grupo">
+                            <span class="faixa-titulo">Faixa Nacional (R$ 55 a R$ 135)</span>
+                            <div class="regua-trilha">
+                                <div class="regua-intervalo intervalo-geral" style="left: 0%; width: 55%;"></div>
+                                <div class="marcador-paloma" style="left: 20.6%;">
+                                    <span>Paloma: R$ 85</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faixa-grupo">
+                            <span class="faixa-titulo">Referência Campinas - SP (R$ 70 a R$ 130)</span>
+                            <div class="regua-trilha">
+                                <div class="regua-intervalo intervalo-campinas" style="left: 10.3%; width: 41.4%;"></div>
+                                <div class="marcador-paloma" style="left: 20.6%;">
+                                    <span>Paloma: R$ 85</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="regua-escala">
+                            <span>R$ 55</span>
+                            <span>R$ 85</span>
+                            <span>R$ 130</span>
+                            <span>R$ 200 (Alta temp.)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Modal Todas as Fotos -->
     <div id="modal-todas-fotos" class="modal-fotos-oculto" aria-hidden="true">
@@ -259,5 +362,33 @@
     <script src="galeria.js"></script>
     <script src="navegacao.js"></script>
     <script src="Calendario.js"></script>
+    <script src="Precos.js"></script>
+
+    <!-- Controle do Modal de Preços -->
+    <script>
+      document.addEventListener("click", function (e) {
+        const modalPrecos = document.getElementById("modal-precos");
+        if (!modalPrecos) return;
+
+        if (e.target.closest("#btn-menu-precos")) {
+          e.preventDefault();
+          modalPrecos.classList.remove("modal-precos-oculto");
+          modalPrecos.setAttribute("aria-hidden", "false");
+        }
+
+        if (e.target.closest("#btn-fechar-precos") || e.target === modalPrecos) {
+          modalPrecos.classList.add("modal-precos-oculto");
+          modalPrecos.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const modalPrecos = document.getElementById("modal-precos");
+        if (e.key === "Escape" && modalPrecos && !modalPrecos.classList.contains("modal-precos-oculto")) {
+          modalPrecos.classList.add("modal-precos-oculto");
+          modalPrecos.setAttribute("aria-hidden", "true");
+        }
+      });
+    </script>
 </body>
 </html>
