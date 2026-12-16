@@ -1,9 +1,11 @@
 document.addEventListener("DOMContentLoaded", function () {
   const PRECO_NOITE = 85.0;
+  const TELEFONE_PALOMA = "5519995820167";
 
   const btnToggle = document.getElementById("btn-toggle-reserva");
   const painelReserva = document.getElementById("painel-reserva");
   const formReserva = document.getElementById("form-calculo-reserva");
+  const btnIniciarConversa = document.getElementById("btn-iniciar-conversa");
 
   const inputCheckin = document.getElementById("checkin");
   const inputCheckout = document.getElementById("checkout");
@@ -24,6 +26,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  function formatarDataSegura(valorInput) {
+    if (!valorInput) return "Não informada";
+    if (valorInput.includes("/")) return valorInput;
+    const partes = valorInput.split("-");
+    if (partes.length === 3) {
+      return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+    return valorInput;
+  }
+
   // 1. Abre e fecha o menu ao clicar no botão "Reservar"
   btnToggle.addEventListener("click", function () {
     const estaOculto = painelReserva.classList.contains("painel-reserva-oculto");
@@ -37,7 +49,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // 2. Calcula os valores em tempo real conforme as datas e opções mudam
+  // 2. Botão "Iniciar conversa" dentro do card de hospedagem
+  if (btnIniciarConversa) {
+    btnIniciarConversa.addEventListener("click", function () {
+      const mensagem = "Olá Paloma! Tudo bem? Gostaria de conversar sobre a hospedagem para o meu pet!";
+      const url = `https://wa.me/${TELEFONE_PALOMA}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank");
+    });
+  }
+
+  // 3. Calcula os valores em tempo real conforme as datas e opções mudam
   function atualizarCalculo() {
     if (!inputCheckin.value || !inputCheckout.value) {
       resumoCalculo.classList.add("oculto");
@@ -85,67 +106,49 @@ document.addEventListener("DOMContentLoaded", function () {
   selectQtdPets.addEventListener("change", atualizarCalculo);
   checkAssinante.addEventListener("change", atualizarCalculo);
 
-  // 3. Confirmação do formulário
+  // 4. Confirmação única do formulário: valida, avisa, abre o WhatsApp e reseta
   formReserva.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const dataEntrada = new Date(inputCheckin.value + "T00:00:00");
-    const dataSaida = new Date(inputCheckout.value + "T00:00:00");
+    const valEntrada = inputCheckin.value.trim();
+    const valSaida = inputCheckout.value.trim();
+
+    if (!valEntrada || !valSaida) {
+      alert("Por favor, selecione as datas de Check-in e Check-out.");
+      return;
+    }
+
+    const dataEntrada = new Date(valEntrada + "T00:00:00");
+    const dataSaida = new Date(valSaida + "T00:00:00");
 
     if (dataSaida <= dataEntrada) {
       alert("A data de Check-out precisa ser posterior à data de Check-in.");
       return;
     }
 
-    alert(`Reserva solicitada feito! ૮ >ﻌ< ა Total: ${valorTotal.textContent}`);
-    formReserva.reset();
-    resumoCalculo.classList.add("oculto");
-    painelReserva.classList.add("painel-reserva-oculto");
-    btnToggle.textContent = "Reservar";
-  });
-  const TELEFONE_PALOMA = "5519995820167"; // Substitua pelo WhatsApp real (55 + DDD + Número)
-
-  // Botão "Iniciar conversa" dentro do card de hospedagem
-  const btnIniciarConversa = document.getElementById("btn-iniciar-conversa");
-  if (btnIniciarConversa) {
-    btnIniciarConversa.addEventListener("click", function () {
-      const mensagem = "Olá Paloma! Tudo bem? Gostaria de conversar sobre a hospedagem para o meu pet.";
-      const url = `https://wa.me/${TELEFONE_PALOMA}?text=${encodeURIComponent(mensagem)}`;
-      window.open(url, "_blank");
-    });
-  }
-
-  // 3. Confirmação do formulário enviando os dados para o WhatsApp
-  formReserva.addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const dataEntrada = new Date(inputCheckin.value + "T00:00:00");
-    const dataSaida = new Date(inputCheckout.value + "T00:00:00");
-
-    if (dataSaida <= dataEntrada) {
-      alert("A data de Check-out precisa ser posterior à data de Check-in.");
-      return;
-    }
-
-    // Formata as datas para o padrão brasileiro (DD/MM/AAAA)
-    const checkinFormatado = dataEntrada.toLocaleDateString("pt-BR");
-    const checkoutFormatado = dataSaida.toLocaleDateString("pt-BR");
+    const checkinFormatado = formatarDataSegura(valEntrada);
+    const checkoutFormatado = formatarDataSegura(valSaida);
     const qtdPetsTexto = selectQtdPets.options[selectQtdPets.selectedIndex].text;
     const assinanteTexto = checkAssinante.checked ? "Sim (20% OFF)" : "Não";
     const totalTexto = valorTotal.textContent;
 
-    const mensagemReserva = 
+    const emojiCal = "\uD83D\uDCC5"; // 📅
+    const emojiPet = "\uD83D\uDC3E"; // 🐾
+    const emojiTag = "\uD83C\uDFF7\uFE0F"; // 🏷️
+    const emojiDin = "\uD83D\uDCB0"; // 💰
+
+    const mensagemReserva =
       `Olá Paloma! Gostaria de solicitar uma reserva de hospedagem:\n\n` +
-      `📅 *Check-in:* ${checkinFormatado}\n` +
-      `📅 *Check-out:* ${checkoutFormatado}\n` +
-      `🐾 *Quantidade:* ${qtdPetsTexto}\n` +
-      `🏷️ *Assinante:* ${assinanteTexto}\n` +
-      `💰 *Valor estimado:* ${totalTexto}\n\n` +
+      `${emojiCal} *Check-in:* ${checkinFormatado}\n` +
+      `${emojiCal} *Check-out:* ${checkoutFormatado}\n` +
+      `${emojiPet} *Quantidade:* ${qtdPetsTexto}\n` +
+      `${emojiTag} *Assinante:* ${assinanteTexto}\n` +
+      `${emojiDin} *Valor estimado:* ${totalTexto}\n\n` +
       `Você tem disponibilidade nessas datas?`;
 
+    alert(`Reserva solicitada! ૮ >ﻌ< ა Total: ${totalTexto}`);
+
     const urlWhatsApp = `https://wa.me/${TELEFONE_PALOMA}?text=${encodeURIComponent(mensagemReserva)}`;
-    
-    // Abre o WhatsApp em uma nova aba
     window.open(urlWhatsApp, "_blank");
 
     formReserva.reset();
