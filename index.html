@@ -410,32 +410,41 @@
             if (btnToggle) btnToggle.textContent = "Fechar reserva";
           }
         }
+
+        // Abre/fecha o menu de Cancelamento Moderado ao clicar
+        if (e.target.closest("#btn-cancelamento")) {
+          e.preventDefault();
+          const boxCancelamento = document.getElementById("box-cancelamento");
+          if (boxCancelamento) {
+            const estaOculto = boxCancelamento.classList.toggle("oculto");
+            boxCancelamento.setAttribute("aria-hidden", estaOculto ? "true" : "false");
+          }
+        }
+
+        if (e.target.closest("#btn-fechar-cancelamento")) {
+          const boxCancelamento = document.getElementById("box-cancelamento");
+          if (boxCancelamento) {
+            boxCancelamento.classList.add("oculto");
+            boxCancelamento.setAttribute("aria-hidden", "true");
+          }
+        }
       });
 
       document.addEventListener("keydown", function (e) {
-        const modalPrecos = document.getElementById("modal-precos");
-        if (e.key === "Escape" && modalPrecos && !modalPrecos.classList.contains("modal-precos-oculto")) {
-          modalPrecos.classList.add("modal-precos-oculto");
-          modalPrecos.setAttribute("aria-hidden", "true");
-            // Abre/fecha o menu de Cancelamento Moderado
-if (e.target.closest("#btn-cancelamento")) {
-  e.preventDefault();
-  const boxCancelamento = document.getElementById("box-cancelamento");
-  if (boxCancelamento) {
-    const estaOculto = boxCancelamento.classList.toggle("oculto");
-    boxCancelamento.setAttribute("aria-hidden", estaOculto ? "true" : "false");
-  }
-}
+        if (e.key === "Escape") {
+          const modalPrecos = document.getElementById("modal-precos");
+          if (modalPrecos && !modalPrecos.classList.contains("modal-precos-oculto")) {
+            modalPrecos.classList.add("modal-precos-oculto");
+            modalPrecos.setAttribute("aria-hidden", "true");
+          }
 
-if (e.target.closest("#btn-fechar-cancelamento")) {
-  const boxCancelamento = document.getElementById("box-cancelamento");
-  if (boxCancelamento) {
-    boxCancelamento.classList.add("oculto");
-    boxCancelamento.setAttribute("aria-hidden", "true");
-  }
-}
+          const boxCancelamento = document.getElementById("box-cancelamento");
+          if (boxCancelamento && !boxCancelamento.classList.contains("oculto")) {
+            boxCancelamento.classList.add("oculto");
+            boxCancelamento.setAttribute("aria-hidden", "true");
+          }
         }
       });
     </script>
-</body>
+  </body>
 </html>
