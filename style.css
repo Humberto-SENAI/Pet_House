@@ -1231,6 +1231,28 @@ button.solid {
         /* Espaço extra no fim da página para a barra fixa não cobrir o conteúdo */
         padding-bottom: 88px;
     }
+        @media (max-width: 768px) {
+    /* Sobe o botão redondo rosa do chat e o launcher acima da barra de reserva */
+    .chatbot-launcher,
+    #chatbot-launcher,
+    #chatbot-toggle,
+    .chat-launcher,
+    button[style*="bottom: 20px"],
+    div[style*="bottom: 20px"] {
+        bottom: 84px !important;
+        right: 14px !important;
+    }
+
+    /* Sobe também a janela do chat quando aberta */
+    .chatbot-container,
+    #chatbot-container {
+        bottom: 84px !important;
+        right: 12px !important;
+        width: calc(100% - 24px) !important;
+        max-height: 65vh !important;
+    }
+}
+    }
 
     /* 1. Cabeçalho organizado em coluna */
     .Cabecalho {
@@ -1438,4 +1460,4 @@ button.solid {
         text-decoration: none;
     }
   }
-}
+
