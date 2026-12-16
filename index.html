@@ -169,8 +169,20 @@
                 </div>
 
                 <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
-                    Política de cancelamento: <a href="#" style="color: #6a1b9a;">Cancelamento Moderado</a>
-                </p>
+    Política de cancelamento: <a href="#" id="btn-cancelamento" style="color: #6a1b9a;">Cancelamento Moderado</a>
+</p>
+
+<!-- Menu retrátil de Política de Cancelamento -->
+<div id="box-cancelamento" class="box-cancelamento oculto" aria-hidden="true">
+  <div class="box-cancelamento-topo">
+    <strong>🛡️ Cancelamento Moderado</strong>
+    <button type="button" id="btn-fechar-cancelamento" aria-label="Fechar">✕</button>
+  </div>
+  <ul>
+    <li><strong>✅ Até 72h antes da hospedagem:</strong> Devolução integral (100%) do valor do sinal.</li>
+    <li><strong>❌ Menos de 72h antes:</strong> Não há devolução do sinal, pois a vaga já ficou reservada exclusivamente para o seu pet.</li>
+  </ul>
+</div>
 
                 <!-- Botão Principal que abre/fecha o menu de reserva -->
                 <button id="btn-toggle-reserva" class="outline">Reservar</button>
@@ -405,6 +417,23 @@
         if (e.key === "Escape" && modalPrecos && !modalPrecos.classList.contains("modal-precos-oculto")) {
           modalPrecos.classList.add("modal-precos-oculto");
           modalPrecos.setAttribute("aria-hidden", "true");
+            // Abre/fecha o menu de Cancelamento Moderado
+if (e.target.closest("#btn-cancelamento")) {
+  e.preventDefault();
+  const boxCancelamento = document.getElementById("box-cancelamento");
+  if (boxCancelamento) {
+    const estaOculto = boxCancelamento.classList.toggle("oculto");
+    boxCancelamento.setAttribute("aria-hidden", estaOculto ? "true" : "false");
+  }
+}
+
+if (e.target.closest("#btn-fechar-cancelamento")) {
+  const boxCancelamento = document.getElementById("box-cancelamento");
+  if (boxCancelamento) {
+    boxCancelamento.classList.add("oculto");
+    boxCancelamento.setAttribute("aria-hidden", "true");
+  }
+}
         }
       });
     </script>
