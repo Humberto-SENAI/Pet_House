@@ -355,6 +355,15 @@
         <button type="button" id="lightbox-proximo" aria-label="Próxima foto">›</button>
     </div>
 
+    <!-- Barra Fixa de Reserva (Exibida apenas no Mobile) -->
+    <div class="barra-mobile-reserva">
+        <div class="barra-mobile-preco">
+            <strong>R$ 85,00 <small style="font-weight: normal; color: #666;">/noite</small></strong>
+            <span>20% OFF para assinantes</span>
+        </div>
+        <a href="#card-hospedagem" id="btn-mobile-reservar" class="btn-mobile-ir-reserva">Reservar</a>
+    </div>
+
     <!-- Scripts -->
     <script src="chatbot.js"></script>
     <script src="reserva.js"></script>
@@ -364,21 +373,31 @@
     <script src="Calendario.js"></script>
     <script src="Precos.js"></script>
 
-    <!-- Controle do Modal de Preços -->
+    <!-- Controle do Modal de Preços e Barra Mobile -->
     <script>
       document.addEventListener("click", function (e) {
         const modalPrecos = document.getElementById("modal-precos");
-        if (!modalPrecos) return;
+        if (modalPrecos) {
+          if (e.target.closest("#btn-menu-precos")) {
+            e.preventDefault();
+            modalPrecos.classList.remove("modal-precos-oculto");
+            modalPrecos.setAttribute("aria-hidden", "false");
+          }
 
-        if (e.target.closest("#btn-menu-precos")) {
-          e.preventDefault();
-          modalPrecos.classList.remove("modal-precos-oculto");
-          modalPrecos.setAttribute("aria-hidden", "false");
+          if (e.target.closest("#btn-fechar-precos") || e.target === modalPrecos) {
+            modalPrecos.classList.add("modal-precos-oculto");
+            modalPrecos.setAttribute("aria-hidden", "true");
+          }
         }
 
-        if (e.target.closest("#btn-fechar-precos") || e.target === modalPrecos) {
-          modalPrecos.classList.add("modal-precos-oculto");
-          modalPrecos.setAttribute("aria-hidden", "true");
+        // Ao clicar no botão "Reservar" da barra mobile, rola até o card e abre o formulário
+        if (e.target.closest("#btn-mobile-reservar")) {
+          const painel = document.getElementById("painel-reserva");
+          const btnToggle = document.getElementById("btn-toggle-reserva");
+          if (painel && painel.classList.contains("painel-reserva-oculto")) {
+            painel.classList.remove("painel-reserva-oculto");
+            if (btnToggle) btnToggle.textContent = "Fechar reserva";
+          }
         }
       });
 
