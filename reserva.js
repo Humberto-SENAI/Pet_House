@@ -10,13 +10,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const inputCheckin = document.getElementById("checkin");
   const inputCheckout = document.getElementById("checkout");
   const selectQtdPets = document.getElementById("qtd-pets");
-  const checkAssinante = document.getElementById("sou-assinante");
 
   const resumoCalculo = document.getElementById("resumo-calculo");
   const labelDiarias = document.getElementById("label-diarias");
   const valorSubtotal = document.getElementById("valor-subtotal");
-  const linhaDesconto = document.getElementById("linha-desconto");
-  const valorDesconto = document.getElementById("valor-desconto");
   const valorTotal = document.getElementById("valor-total");
 
   function formatarMoeda(valor) {
@@ -58,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 3. Calcula os valores em tempo real conforme as datas e opções mudam
+  // 3. Calcula os valores em tempo real conforme as datas e quantidade de pets mudam
   function atualizarCalculo() {
     if (!inputCheckin.value || !inputCheckout.value) {
       resumoCalculo.classList.add("oculto");
@@ -76,24 +73,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const qtdPets = parseInt(selectQtdPets.value, 10) || 1;
-    const subtotal = PRECO_NOITE * noites * qtdPets;
-    const desconto = checkAssinante.checked ? subtotal * 0.2 : 0;
-    const total = subtotal - desconto;
+    const total = PRECO_NOITE * noites * qtdPets;
 
     const textoNoites = noites === 1 ? "1 noite" : `${noites} noites`;
     const textoPets = qtdPets === 1 ? "1 pet" : `${qtdPets} pets`;
 
     labelDiarias.textContent = `${formatarMoeda(PRECO_NOITE)} x ${textoNoites} (${textoPets})`;
-    valorSubtotal.textContent = formatarMoeda(subtotal);
-
-    if (desconto > 0) {
-      linhaDesconto.classList.remove("oculto");
-      valorDesconto.textContent = `- ${formatarMoeda(desconto)}`;
-    } else {
-      linhaDesconto.classList.add("oculto");
-    }
-
+    if (valorSubtotal) valorSubtotal.textContent = formatarMoeda(total);
     valorTotal.textContent = formatarMoeda(total);
+
     resumoCalculo.classList.remove("oculto");
   }
 
@@ -104,9 +92,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   inputCheckout.addEventListener("change", atualizarCalculo);
   selectQtdPets.addEventListener("change", atualizarCalculo);
-  checkAssinante.addEventListener("change", atualizarCalculo);
 
-  // 4. Confirmação única do formulário: valida, avisa, abre o WhatsApp e reseta
+  // 4. Confirmação do formulário: valida, avisa, abre o WhatsApp e reseta
   formReserva.addEventListener("submit", function (e) {
     e.preventDefault();
 
@@ -129,12 +116,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const checkinFormatado = formatarDataSegura(valEntrada);
     const checkoutFormatado = formatarDataSegura(valSaida);
     const qtdPetsTexto = selectQtdPets.options[selectQtdPets.selectedIndex].text;
-    const assinanteTexto = checkAssinante.checked ? "Sim (20% OFF)" : "Não";
     const totalTexto = valorTotal.textContent;
 
     const emojiCal = "\uD83D\uDCC5"; // 📅
     const emojiPet = "\uD83D\uDC3E"; // 🐾
-    const emojiTag = "\uD83C\uDFF7\uFE0F"; // 🏷️
     const emojiDin = "\uD83D\uDCB0"; // 💰
 
     const mensagemReserva =
@@ -142,7 +127,6 @@ document.addEventListener("DOMContentLoaded", function () {
       `${emojiCal} *Check-in:* ${checkinFormatado}\n` +
       `${emojiCal} *Check-out:* ${checkoutFormatado}\n` +
       `${emojiPet} *Quantidade:* ${qtdPetsTexto}\n` +
-      `${emojiTag} *Assinante:* ${assinanteTexto}\n` +
       `${emojiDin} *Valor estimado:* ${totalTexto}\n\n` +
       `Você tem disponibilidade nessas datas?`;
 
