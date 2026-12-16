@@ -200,6 +200,26 @@
       height: 18px !important;
       fill: #ffffff !important;
     }
+
+    /* Ajuste Mobile: sobe o botão e a janela do chat acima da barra de reserva */
+    @media (max-width: 768px) {
+      #faq-chatbot-widget {
+        bottom: 84px !important;
+        right: 14px !important;
+      }
+
+      #faq-toggle-btn {
+        width: 52px !important;
+        height: 52px !important;
+      }
+
+      #faq-chat-window {
+        bottom: 146px !important;
+        right: 12px !important;
+        width: calc(100vw - 24px) !important;
+        max-height: calc(100vh - 170px) !important;
+      }
+    }
   `;
 
   // 2. ESTRUTURA HTML
