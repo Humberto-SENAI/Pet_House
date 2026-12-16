@@ -1216,4 +1216,226 @@ button.solid {
   .avaliacao-form-linha {
     grid-template-columns: 1fr;
   }
+  /* =================================================
+   ADAPTAÇÃO MOBILE (Telas menores que 768px)
+   ================================================= */
+
+/* Esconde a barra fixa mobile no Desktop */
+.barra-mobile-reserva {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 14px;
+        /* Espaço extra no fim da página para a barra fixa não cobrir o conteúdo */
+        padding-bottom: 88px;
+    }
+
+    /* 1. Cabeçalho organizado em coluna */
+    .Cabecalho {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+        padding: 10px 0 18px 0;
+        margin-bottom: 20px;
+    }
+
+    .Cabecalho .logo {
+        width: 180px;
+        height: auto;
+    }
+
+    .Menu {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .Menu a {
+        font-size: 0.92rem;
+    }
+
+    .Header {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .avatar {
+        width: 72px;
+        height: 72px;
+    }
+
+    .Foto-perfil {
+        width: 72px;
+        height: 72px;
+    }
+
+    /* 2. Galeria de fotos mais compacta para celular */
+    .Fotos {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 190px 115px;
+        gap: 6px;
+        border-radius: 12px;
+    }
+
+    .Foto-Galeria.foto-principal {
+        grid-column: 1 / 3;
+        grid-row: 1 / 2;
+    }
+
+    .Foto-Galeria:nth-child(4) {
+        grid-column: 2 / 3;
+    }
+
+    /* Esconde a 3ª foto no grid pequeno para não alongar demais a tela (ela continua no "Ver fotos") */
+    .Foto-Galeria:nth-child(3) {
+        display: none;
+    }
+
+    .btn-ver-fotos {
+        font-size: 12px;
+        padding: 5px 10px;
+        bottom: 8px;
+        right: 8px;
+    }
+
+    /* 3. Tipografia e espaçamentos das seções */
+    .Titulo,
+    .secao {
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+    }
+
+    /* 4. Evita zoom automático no iOS/Android ao tocar em inputs */
+    .campo-grupo input,
+    .campo-grupo select,
+    .form-avaliacao input,
+    .form-avaliacao select,
+    .form-avaliacao textarea,
+    .chatbot-input-area input {
+        font-size: 16px !important;
+    }
+
+    /* 5. Avaliações em tela estreita */
+    .avaliacao-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .avaliacao-form-linha {
+        grid-template-columns: 1fr;
+    }
+
+    /* 6. Modal de Preços e Gráficos no Mobile */
+    #modal-precos {
+        padding: 10px;
+        align-items: flex-end; /* Abre estilo "gaveta" vindo de baixo */
+    }
+
+    .modal-precos-container {
+        max-height: 85vh;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .modal-precos-topo {
+        padding: 16px;
+    }
+
+    .modal-precos-topo h3 {
+        font-size: 1.1rem;
+    }
+
+    .modal-precos-corpo {
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .grafico-card {
+        padding: 14px;
+    }
+
+    .barra-info {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .regua-escala {
+        font-size: 0.72rem;
+    }
+
+    /* 7. Lightbox de fotos adaptado ao toque */
+    #lightbox-anterior,
+    #lightbox-proximo {
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+    }
+
+    #lightbox-anterior { left: 8px; }
+    #lightbox-proximo { right: 8px; }
+
+    /* 8. Chatbot ocupando a largura da tela sem vazar */
+    .chatbot-container {
+        width: calc(100% - 24px);
+        right: 12px;
+        bottom: 78px;
+        height: 65vh;
+    }
+
+    .chatbot-launcher {
+        bottom: 78px; /* Fica acima da barra fixa de reserva */
+        right: 14px;
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    /* 9. Barra Fixa de Reserva no Rodapé do Celular */
+    .barra-mobile-reserva {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        padding: 10px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+        z-index: 998;
+    }
+
+    .barra-mobile-preco {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .barra-mobile-preco strong {
+        font-size: 1.1rem;
+        color: #1e293b;
+    }
+
+    .barra-mobile-preco span {
+        font-size: 0.78rem;
+        color: #6a1b9a;
+        font-weight: 600;
+    }
+
+    .btn-mobile-ir-reserva {
+        width: auto;
+        margin: 0;
+        background-color: #6a1b9a;
+        color: #ffffff;
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+  }
 }
