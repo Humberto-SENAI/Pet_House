@@ -1253,6 +1253,31 @@ button.solid {
     }
 }
     }
+/* Celular: sobe o ícone e a janela para não cobrir a barra fixa com o botão "Reservar" */
+@media (max-width: 768px) {
+  #faq-chatbot-widget {
+    bottom: 84px !important;
+    right: 14px !important;
+  }
+
+  #faq-toggle-btn {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  #faq-toggle-btn svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  #faq-chat-window {
+    bottom: 146px !important;
+    right: 12px !important;
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(100vh - 170px) !important;
+  }
+}
 
     /* 1. Cabeçalho organizado em coluna */
     .Cabecalho {
