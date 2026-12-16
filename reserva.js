@@ -103,4 +103,54 @@ document.addEventListener("DOMContentLoaded", function () {
     painelReserva.classList.add("painel-reserva-oculto");
     btnToggle.textContent = "Reservar";
   });
+  const TELEFONE_PALOMA = "5519995820167"; // Substitua pelo WhatsApp real (55 + DDD + Número)
+
+  // Botão "Iniciar conversa" dentro do card de hospedagem
+  const btnIniciarConversa = document.getElementById("btn-iniciar-conversa");
+  if (btnIniciarConversa) {
+    btnIniciarConversa.addEventListener("click", function () {
+      const mensagem = "Olá Paloma! Tudo bem? Gostaria de conversar sobre a hospedagem para o meu pet.";
+      const url = `https://wa.me/${TELEFONE_PALOMA}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank");
+    });
+  }
+
+  // 3. Confirmação do formulário enviando os dados para o WhatsApp
+  formReserva.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const dataEntrada = new Date(inputCheckin.value + "T00:00:00");
+    const dataSaida = new Date(inputCheckout.value + "T00:00:00");
+
+    if (dataSaida <= dataEntrada) {
+      alert("A data de Check-out precisa ser posterior à data de Check-in.");
+      return;
+    }
+
+    // Formata as datas para o padrão brasileiro (DD/MM/AAAA)
+    const checkinFormatado = dataEntrada.toLocaleDateString("pt-BR");
+    const checkoutFormatado = dataSaida.toLocaleDateString("pt-BR");
+    const qtdPetsTexto = selectQtdPets.options[selectQtdPets.selectedIndex].text;
+    const assinanteTexto = checkAssinante.checked ? "Sim (20% OFF)" : "Não";
+    const totalTexto = valorTotal.textContent;
+
+    const mensagemReserva = 
+      `Olá Paloma! Gostaria de solicitar uma reserva de hospedagem:\n\n` +
+      `📅 *Check-in:* ${checkinFormatado}\n` +
+      `📅 *Check-out:* ${checkoutFormatado}\n` +
+      `🐾 *Quantidade:* ${qtdPetsTexto}\n` +
+      `🏷️ *Assinante:* ${assinanteTexto}\n` +
+      `💰 *Valor estimado:* ${totalTexto}\n\n` +
+      `Você tem disponibilidade nessas datas?`;
+
+    const urlWhatsApp = `https://wa.me/${TELEFONE_PALOMA}?text=${encodeURIComponent(mensagemReserva)}`;
+    
+    // Abre o WhatsApp em uma nova aba
+    window.open(urlWhatsApp, "_blank");
+
+    formReserva.reset();
+    resumoCalculo.classList.add("oculto");
+    painelReserva.classList.add("painel-reserva-oculto");
+    btnToggle.textContent = "Reservar";
+  });
 });
